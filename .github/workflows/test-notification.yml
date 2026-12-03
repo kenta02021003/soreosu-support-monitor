@@ -1,0 +1,18 @@
+name: Test Notification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl --fail --silent --show-error \
+            -H "Title: SOREOSU Test" \
+            -H "Priority: high" \
+            -d "テスト通知成功！支援金額の監視システムです。" \
+            "https://ntfy.sh/${NTFY_TOPIC}"
