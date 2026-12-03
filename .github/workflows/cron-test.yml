@@ -1,0 +1,14 @@
+name: Cron Diagnostic
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check scheduler
+        run: |
+          echo "Cron scheduler is working"
+          date -u
