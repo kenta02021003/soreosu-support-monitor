@@ -13,7 +13,7 @@ PROJECTS = [
         "state": "last_amount.txt"
     },
     {
-        "name": "arie-birthday 生誕祭応援プロジェクト",
+        "name": "深江有恵生誕祭応援プロジェクト",
         "url": "https://soreosu.com/projects/arie-birthday",
         "state": "last_amount_arie.txt"
     }
