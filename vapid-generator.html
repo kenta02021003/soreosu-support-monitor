@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAPID Key Generator</title>
+<h2>VAPID認証キー生成</h2>
+<button onclick="generate()">鍵を生成する</button>
+<p>公開鍵</p>
+<textarea id="pub" rows="4" style="width:95%" readonly></textarea>
+<p>秘密鍵（共有禁止）</p>
+<textarea id="priv" rows="4" style="width:95%" readonly></textarea>
+<script>
+async function generate() {
+  const keys = await crypto.subtle.generateKey(
+    {name:"ECDSA", namedCurve:"P-256"},
+    true,
+    ["sign","verify"]
+  );
+  const raw = await crypto.subtle.exportKey(
+    "raw", keys.publicKey
+  );
+  const jwk = await crypto.subtle.exportKey(
+    "jwk", keys.privateKey
+  );
+  document.getElementById("pub").value =
+    btoa(String.fromCharCode(...new Uint8Array(raw)))
+    .replace(/\+/g,"-")
+    .replace(/\//g,"_")
+    .replace(/=+$/,"");
+  document.getElementById("priv").value = jwk.d;
+}
+</script>
+</html>
