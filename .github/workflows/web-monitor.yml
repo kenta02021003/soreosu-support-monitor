@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install libraries
-        run: pip install requests
+        run: pip install requests beautifulsoup4
 
       - name: Check Web Monitor
         env:
