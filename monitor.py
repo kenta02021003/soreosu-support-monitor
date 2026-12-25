@@ -8,14 +8,9 @@ from bs4 import BeautifulSoup
 
 PROJECTS = [
     {
-        "name": "濱越さおり生誕祭応援プロジェクト",
-        "url": "https://soreosu.com/projects/saori-birthday",
-        "state": "last_amount.txt"
-    },
-    {
-        "name": "深江有恵生誕祭応援プロジェクト",
-        "url": "https://soreosu.com/projects/arie-birthday",
-        "state": "last_amount_arie.txt"
+        "name": "ayana-birthday 生誕祭応援プロジェクト",
+        "url": "https://soreosu.com/projects/ayana-birthday",
+        "state": "last_amount_ayana.txt"
     }
 ]
 
