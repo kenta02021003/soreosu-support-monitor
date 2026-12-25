@@ -1,0 +1,42 @@
+
+name: Cloudflare API Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      API_KEY: ${{ secrets.MONITOR_API_KEY }}
+      API_URL: https://soreosu-watch.kentaxiaolin361.workers.dev
+
+    steps:
+      - name: API connection test
+        run: |
+          curl --fail-with-body -sS \
+            --max-time 30 \
+            -H "Authorization: Bearer $API_KEY" \
+            "$API_URL/api/health"
+
+      - name: Project list test
+        run: |
+          curl --fail-with-body -sS \
+            --max-time 30 \
+            -H "Authorization: Bearer $API_KEY" \
+            "$API_URL/api/projects"
+
+      - name: Amount dry run test
+        run: |
+          curl --fail-with-body -sS \
+            --max-time 30 \
+            -X POST \
+            -H "Authorization: Bearer $API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"slug":"ayana-birthday","amount":100000,"dryRun":true}' \
+            "$API_URL/api/update"
